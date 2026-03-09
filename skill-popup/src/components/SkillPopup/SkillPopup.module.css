@@ -1,0 +1,721 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-bgOverlay, rgba(0, 0, 0, 0.8));
+  backdrop-filter: blur(30px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.externalTitle {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -296px);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.container {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  border: 1px solid rgba(255, 246, 246, 0.4);
+  border-radius: 32px;
+  padding: 24px 12px 12px;
+  width: var(--layout-popupWidth, 280px);
+  overflow: hidden;
+  transform-origin: center center;
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.variantDefault {
+  background-image: var(--color-popupGradient, linear-gradient(180deg, #ff2557 0.13%, #ffe9ed 82.76%));
+}
+
+.variantCustomizable {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-image: var(--color-popupGoldGradient, linear-gradient(180deg, #ffea82 0.13%, #ffe45d 30.32%, #fff7c8 82.76%));
+}
+
+.container[data-theme="green"] {
+  border-color: rgba(200, 230, 201, 0.5);
+}
+
+.ellipse2914[data-theme="green"] {
+  background: #81c784;
+}
+
+.ellipse2913[data-theme="green"] {
+  background: #a5d6a7;
+}
+
+.ellipse2915[data-theme="green"] {
+  background: #e8f5e9;
+}
+
+.footer[data-theme="green"] {
+  background-image: linear-gradient(180deg, rgba(200, 230, 201, 0) 0%, rgba(200, 230, 201, 1) 18.87%);
+}
+
+.lights {
+  display: flex;
+  position: absolute;
+  top: -151px;
+  left: -1px;
+  flex-shrink: 0;
+  align-items: flex-start;
+  padding: 93px 5px 74px 0px;
+  width: 338px;
+  height: 268px;
+  pointer-events: none;
+}
+
+.ellipse2914 {
+  opacity: 0.8;
+  margin-top: 32px;
+  margin-left: -18px;
+  border-radius: 50%;
+  background: #ff55cf;
+  width: 103px;
+  height: 44px;
+  filter: blur(25px);
+}
+
+.autoWrapper {
+  position: relative;
+  margin-left: 127px;
+  width: 121px;
+  height: 101px;
+}
+
+.ellipse2913 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.5;
+  border-radius: 50%;
+  background: #ffdd2c;
+  width: 121px;
+  height: 101px;
+  rotate: 21deg;
+  filter: blur(25px);
+}
+
+.ellipse2915 {
+  position: absolute;
+  top: 48px;
+  left: 45px;
+  opacity: 0.5;
+  border-radius: 50%;
+  background: #ffffff;
+  width: 33px;
+  height: 27px;
+  rotate: 21deg;
+  filter: blur(15px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-start;
+  align-self: stretch;
+  z-index: 1;
+  margin-top: 0;
+  overflow: hidden;
+  row-gap: 12px;
+}
+
+.voucherContent12pxRadius {
+  border-radius: 12px !important;
+}
+
+.variantCustomizable .content {
+  margin: -4px 4px 0px;
+}
+
+.titleWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  width: 100%;
+  row-gap: 8px;
+}
+
+.title {
+  display: -webkit-box;
+  flex-shrink: 0;
+  background: var(--color-titleGradient, linear-gradient(90deg, #ffcad4 2.05%, #ffffff 102.39%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  width: 330px;
+  max-height: 87px;
+  overflow: hidden;
+  text-align: center;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-family: "TikTok Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-title, 28px);
+  font-weight: var(--font-weight-title, 700);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.customizableHeader {
+  display: inline-flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  z-index: 2;
+  margin-right: 30px;
+  margin-left: 30px;
+  height: 66px;
+}
+
+.customizableFrame {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  width: 240px;
+  overflow: hidden;
+}
+
+.tiktokLogo {
+  flex-shrink: 0;
+  width: 85px;
+  height: 24px;
+  font-family: "TikTok Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.vector {
+  flex-shrink: 0;
+  align-self: stretch;
+  background: #ffffff;
+  width: 1px;
+}
+
+.forYou {
+  flex-shrink: 0;
+  width: 48px;
+  height: 14px;
+  font-family: "TikTok Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ff4e19;
+}
+
+.backdrop {
+  display: flex;
+  position: absolute;
+  top: 22px;
+  left: 0;
+  flex-shrink: 0;
+  align-items: center;
+  z-index: 1;
+  padding-top: 29px;
+  padding-bottom: 29px;
+  width: 390px;
+  height: 458px;
+}
+
+.backdropImage {
+  margin-left: -5px;
+  width: 400px;
+  height: 400px;
+}
+
+.couponValue {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  margin-right: 4px;
+}
+
+.couponValueFrame {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  align-self: stretch;
+  justify-content: center;
+  column-gap: 4px;
+}
+
+.upTo {
+  flex-shrink: 0;
+  line-height: 26px;
+  letter-spacing: 0;
+  font-family: "TikTok Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.amount {
+  flex-shrink: 0;
+  line-height: 26px;
+  letter-spacing: 0;
+  font-family: "TikTok Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.couponBundle {
+  flex-shrink: 0;
+  line-height: 16px;
+  letter-spacing: 0.16px;
+  font-family: "TikTok Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.voucherList {
+  display: inline-flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-start;
+  align-self: stretch;
+  max-height: 260px;
+  row-gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.voucherList::-webkit-scrollbar {
+  display: none;
+}
+
+.voucherItem {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.voucherItemBig {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.cornerBadge {
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: 5px;
+  border-radius: 0px 8px;
+  padding-right: 5px;
+  padding-left: 5px;
+  width: 80px;
+  height: 21px;
+  z-index: 10;
+}
+
+.cornerBadgeMain {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  border-radius: 0px 8px;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.countLabel {
+  flex-shrink: 0;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: var(--color-textPrimary, #ffffff);
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.newLabel {
+  flex-shrink: 0;
+  line-height: 21px;
+  letter-spacing: 0;
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.leftDecoration,
+.rightDecoration {
+  flex-shrink: 0;
+  width: 8px;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.leftDecoration {
+  border-radius: 8px 0px 0px 0px;
+}
+
+.rightDecoration {
+  border-radius: 0px 8px 0px 0px;
+}
+
+.voucherContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: flex-start;
+  background: var(--color-promoBanner, #fff2f5);
+  padding: 16px 4px 32px;
+  width: 100%;
+  border-radius: 8px 8px 0px 0px;
+}
+
+.voucherContentBig {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  border-radius: 8px 8px 0px 0px;
+  padding: 22px 8px 4px;
+  height: 100px;
+  overflow: hidden;
+  row-gap: 10px;
+}
+
+.voucherTextWrapper {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  row-gap: 2px;
+}
+
+.voucherTextWrapperBig {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  row-gap: 2px;
+}
+
+.voucherText {
+  width: 232px;
+  text-align: center;
+  line-height: 25px;
+  letter-spacing: 0;
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-voucher, 20px);
+  font-weight: var(--font-weight-voucher, 700);
+}
+
+.voucherTextBig {
+  display: -webkit-box;
+  flex-shrink: 0;
+  align-self: stretch;
+  overflow: hidden;
+  text-align: center;
+  line-height: 30px;
+  letter-spacing: 0;
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-voucherBig, 24px);
+  font-weight: var(--font-weight-voucherBig, 700);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.thresholdText {
+  flex-shrink: 0;
+  line-height: 14px;
+  letter-spacing: 0;
+  color: var(--color-textSecondary, rgba(0, 0, 0, 0.65));
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-threshold, 11px);
+  font-weight: var(--font-weight-threshold, 400);
+}
+
+.thresholdTextBig {
+  flex-shrink: 0;
+  max-width: 220px;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--color-textSecondary, rgba(0, 0, 0, 0.65));
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-thresholdBig, 14px);
+  font-weight: var(--font-weight-thresholdBig, 400);
+}
+
+.thresholdWrapper {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: 4px;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-textTertiary, rgba(0, 0, 0, 0.48));
+}
+
+.divider {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 100%;
+  height: 16px;
+  overflow: hidden;
+}
+
+.trailing {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  border-radius: 0px 0px 8px 8px;
+  padding: 2px 8px 8px;
+  height: 36px;
+  overflow: hidden;
+  row-gap: 10px;
+}
+
+.validity {
+  flex-shrink: 0;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--color-textTertiary, rgba(0, 0, 0, 0.48));
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  margin-top: -4px;
+  padding: 20px 0 0;
+  width: 100%;
+  row-gap: 6px;
+  background-image: linear-gradient(180deg, rgba(255, 218, 225, 0) 0%, rgba(255, 218, 225, 1) 18.87%);
+}
+
+.variantCustomizable .footer {
+  background-image: linear-gradient(180deg, rgba(255, 248, 202, 0) 0%, rgba(255, 248, 202, 1) 18.87%);
+}
+
+.timer {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  column-gap: 6px;
+  margin-right: 73px;
+  margin-left: 73px;
+  height: 20px;
+}
+
+.endsIn {
+  flex-shrink: 0;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--color-textPrimary, #000000);
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.countdown {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: 2px;
+}
+
+.timeUnit {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  column-gap: 15px;
+  border-radius: 4px;
+  background: var(--UI-Shape-Neutral, #000000);
+  padding: 1px 2px;
+  width: 17px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.timeValue {
+  flex-shrink: 0;
+  line-height: 13px;
+  letter-spacing: 0.23px;
+  color: var(--color-textPrimary, #ffffff);
+  font-family: "TikTok Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.separator {
+  display: inline-flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  row-gap: 2px;
+}
+
+.dot {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--UI-Shape-Neutral, #000000);
+  width: 2px;
+  height: 2px;
+}
+
+.ctaButton {
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full, 999px);
+  background: linear-gradient(90deg, #fe2c55 0%, #ff2557 100%);
+  color: var(--color-textPrimary, #fff);
+  font-family: "TikTok Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-cta, 16px);
+  font-weight: var(--font-weight-cta, 600);
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  box-shadow: 0 4px 12px rgba(254, 44, 85, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaButton:hover {
+  filter: brightness(1.05);
+}
+
+.ctaButton:active {
+  transform: scale(0.98);
+}
+
+.closeInfo {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 202px);
+  row-gap: 12px;
+  z-index: 10;
+}
+
+.tC {
+  flex-shrink: 0;
+  line-height: 18px;
+  letter-spacing: 0.09px;
+  color: #999999;
+  font-family: "TikTok Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.closeButton {
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.closeBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.3;
+  border-radius: 50%;
+  background: #000000;
+  width: 30px;
+  height: 30px;
+}
+
+.closeIcon {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 16px;
+  height: 16px;
+  color: white;
+  overflow: hidden;
+}
